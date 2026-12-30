@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#050308"><title>Для тебя 🌸</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050308;color:#ffd2e8;font-family:Arial,sans-serif}body{display:grid;place-items:center}canvas{width:100vw;height:100vh;display:block}.hint{position:fixed;bottom:7%;left:0;right:0;text-align:center;color:#ffb6d8;font-size:14px;letter-spacing:2px;opacity:.8;text-shadow:0 0 12px #ff268e}
+</style></head>
+<body><canvas id="c"></canvas><div class="hint">✿ ДЛЯ ТЕБЯ ✿</div>
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');let w,h,dpr,items=[];
+function flower(a){return 118+45*Math.cos(5*a)}
+function inside(px,py,cx,cy){let dx=px-cx,dy=py-cy,a=Math.atan2(dy,dx),r=Math.hypot(dx,dy);return r<flower(a)}
+function resize(){dpr=Math.min(devicePixelRatio||1,2);w=innerWidth;h=innerHeight;c.width=w*dpr;c.height=h*dpr;x.setTransform(dpr,0,0,dpr,0,0);let scale=Math.min(w/310,h/390);let cx=w/2,cy=h/2-12;items=[];for(let yy=-170;yy<=170;yy+=13){for(let xx=-170;xx<=170;xx+=13){if(inside(xx,yy,0,0))items.push({x:xx,y:yy,phase:Math.random()*6.28,size:10+Math.random()*2,bright:Math.random()})}}}
+function draw(t){x.clearRect(0,0,w,h);let s=Math.min(w/310,h/390),cx=w/2,cy=h/2-12;x.save();x.translate(cx,cy);x.scale(s,s);x.textAlign='center';x.textBaseline='middle';for(let p of items){let pulse=.62+.38*Math.sin(t*.002+p.phase);x.font=`bold ${p.size}px monospace`;x.fillStyle=p.bright>.55?`rgba(255,190,224,${.48+.5*pulse})`:`rgba(255,55,151,${.42+.5*pulse})`;x.shadowColor='#ff168b';x.shadowBlur=5+9*pulse;x.fillText('для тебя',p.x,p.y)}x.shadowBlur=0; x.restore();requestAnimationFrame(draw)}
+addEventListener('resize',resize);resize();requestAnimationFrame(draw);
+</script></body></html>
